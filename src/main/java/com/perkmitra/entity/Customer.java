@@ -3,7 +3,6 @@ package com.perkmitra.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -28,6 +27,11 @@ public class Customer {
     @JoinColumn(name = "business_id", nullable = false)
     private Business business;
 
+    // Optional link to the global PerkMitra user account.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
     @Column(name = "full_name", nullable = false, length = 150)
     private String fullName;
 
@@ -37,8 +41,8 @@ public class Customer {
     @Column(name = "phone", length = 20)
     private String phone;
 
-    @Column(name = "status", nullable = false, length = 20)
     @Builder.Default
+    @Column(name = "status", nullable = false, length = 20)
     private String status = "ACTIVE";
 
     @CreationTimestamp

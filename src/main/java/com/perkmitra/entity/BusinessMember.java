@@ -18,8 +18,17 @@ import java.util.UUID;
 @Builder
 public class BusinessMember {
 
+    public static final String ROLE_OWNER = "OWNER";
+    public static final String ROLE_MANAGER = "MANAGER";
+    public static final String ROLE_CASHIER = "CASHIER";
+
+    public static final String STATUS_INVITED = "INVITED";
+    public static final String STATUS_ACTIVE = "ACTIVE";
+    public static final String STATUS_INACTIVE = "INACTIVE";
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -35,7 +44,7 @@ public class BusinessMember {
 
     @Builder.Default
     @Column(name = "status", nullable = false, length = 20)
-    private String status = "ACTIVE";
+    private String status = STATUS_ACTIVE;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
