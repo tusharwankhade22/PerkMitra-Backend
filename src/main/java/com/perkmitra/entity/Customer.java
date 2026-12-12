@@ -27,7 +27,6 @@ public class Customer {
     @JoinColumn(name = "business_id", nullable = false)
     private Business business;
 
-    // Optional link to the global PerkMitra user account.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
