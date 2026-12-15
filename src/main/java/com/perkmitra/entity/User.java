@@ -48,4 +48,15 @@ public class User {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    public static User createPlatformAdmin(String fullName, String email, String passwordHash) {
+        User user = new User();
+        user.setFullName(fullName);
+        user.setEmail(email);
+        user.setPasswordHash(passwordHash);
+        user.setPlatformRole("PLATFORM_ADMIN");
+        user.setStatus("ACTIVE");
+
+        return user;
+    }
 }
